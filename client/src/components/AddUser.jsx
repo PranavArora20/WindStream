@@ -38,7 +38,6 @@ const AddUser = ({ open, setOpen, userData, refetch }) => {
       } else {
         const result = await addNewUser({ 
           ...data, 
-          password: data.email,
           isAdmin: false // Set isAdmin flag explicitly
         }).unwrap();
 
@@ -50,7 +49,7 @@ const AddUser = ({ open, setOpen, userData, refetch }) => {
         setOpen(false);
       }, 1500);
     } catch (error) {
-      toast.error("Something went wrong.");
+      toast.error(error?.data?.message || "Something went wrong.");
     }
   };
 
@@ -111,6 +110,26 @@ const AddUser = ({ open, setOpen, userData, refetch }) => {
               })}
               error={errors.role ? errors.role.message : ""}
             />
+
+            {!userData && (
+              <Textbox
+                placeholder="Temporary Password"
+                type="password"
+                name="password"
+                label="Temporary Password"
+                className="w-full rounded"
+                register={{
+                  ...register("password", {
+                    required: "Temporary password is required!",
+                    validate: (value) =>
+                      value.trim().length >= 6 ||
+                      "Password must be at least 6 characters",
+                  }),
+                  autoComplete: "new-password",
+                }}
+                error={errors.password ? errors.password.message : ""}
+              />
+            )}
           </div>
 
           {isLoading || isUpdating ? (

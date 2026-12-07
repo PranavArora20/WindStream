@@ -17,6 +17,12 @@ export const dbConnection = async () => {
 export default dbConnection;
 
 
+export const cookieOptions = {
+  httpOnly: true,
+  secure: true,
+  sameSite: "none",
+};
+
 export const createJWT = async (res, userId) => {
   const user = await mongoose.model('User').findById(userId).select('isAdmin');
 
@@ -27,9 +33,7 @@ export const createJWT = async (res, userId) => {
   );
 
   res.cookie("token", token, {
-    httpOnly: true,
-    secure: true,
-    sameSite: "none",
+    ...cookieOptions,
     maxAge: 1 * 24 * 60 * 60 * 1000,
   });
 };

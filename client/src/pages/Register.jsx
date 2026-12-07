@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import Button from "../components/Button";
 import Textbox from "../components/Textbox";
 import Loading from "../components/Loader";
@@ -38,7 +38,7 @@ const Register = () => {
       navigate("/dashboard");
     } catch (error) {
       console.log(error);
-      toast.error(error?.data?.message || error.message);
+      toast.error(error?.data?.message || error.message || "Something went wrong.");
     }
   };
 

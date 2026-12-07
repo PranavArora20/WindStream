@@ -20,13 +20,6 @@ The application supports secure JWT authentication, Kanban-style task management
 
 ## 🧪 Demo Credentials
 
-### Admin Access
-
-```txt
-Email: admin@gmail.com
-Password: 123456
-```
-
 ### User Access
 
 ```txt

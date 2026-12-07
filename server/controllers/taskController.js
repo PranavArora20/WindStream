@@ -99,13 +99,21 @@ export const duplicateTask = async (req, res) => {
 };
 
 
+const taskAccessFilter = (id, { userId, isAdmin }) =>
+    isAdmin ? { _id: id } : { _id: id, team: userId };
+
+
 export const postTaskActivity = async (req, res) => {
     try {
         const { id } = req.params;
         const { userId } = req.user;
         const { type, activity } = req.body;
 
-        const task = await Task.findById(id);
+        const task = await Task.findOne(taskAccessFilter(id, req.user));
+
+        if (!task) {
+            return res.status(404).json({ status: false, message: "Task not found" });
+        }
 
         const data = {
             type,
@@ -252,7 +260,7 @@ export const getTask = async (req, res) => {
     try {
         const { id } = req.params;
 
-        const task = await Task.findById(id)
+        const task = await Task.findOne(taskAccessFilter(id, req.user))
             .populate({
                 path: "team",
                 select: "name title role email",
@@ -261,6 +269,10 @@ export const getTask = async (req, res) => {
                 path: "activities.by",
                 select: "name",
             });
+
+        if (!task) {
+            return res.status(404).json({ status: false, message: "Task not found" });
+        }
 
         res.status(200).json({
             status: true,

@@ -1,11 +1,29 @@
 import { response } from "express";
 import User from "../models/user.js";
-import { createJWT } from "../utils/index.js";
+import { cookieOptions, createJWT } from "../utils/index.js";
 import Notice from "../models/notification.js";
 
 export const registerUser = async (req, res) => {
   try {
-    const { name, email, password, isAdmin, role, title } = req.body;
+    const { name, email, password, role, title } = req.body;
+
+    if (typeof email !== "string" || !email.trim()) {
+      return res
+        .status(400)
+        .json({ status: false, message: "A valid email is required" });
+    }
+
+    if (typeof password !== "string" || password.trim().length < 6) {
+      return res
+        .status(400)
+        .json({ status: false, message: "Password must be at least 6 characters" });
+    }
+
+    if (password.trim().toLowerCase() === String(email).trim().toLowerCase()) {
+      return res
+        .status(400)
+        .json({ status: false, message: "Password cannot be the same as the email" });
+    }
 
     const userExist = await User.findOne({ email });
 
@@ -20,7 +38,7 @@ export const registerUser = async (req, res) => {
       name,
       email,
       password,
-      isAdmin,
+      isAdmin: false,
       role,
       title,
     });
@@ -47,6 +65,12 @@ export const registerUser = async (req, res) => {
 export const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
+
+    if (typeof email !== "string" || typeof password !== "string" || !email.trim() || !password) {
+      return res
+        .status(400)
+        .json({ status: false, message: "Invalid email or password." });
+    }
 
     const user = await User.findOne({ email });
 
@@ -83,7 +107,7 @@ export const loginUser = async (req, res) => {
 export const logoutUser = async (req, res) => {
   try {
     res.cookie("token", "", {
-      httpOnly: true,
+      ...cookieOptions,
       expires: new Date(0),
     });
 

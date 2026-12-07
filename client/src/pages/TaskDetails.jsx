@@ -89,13 +89,36 @@ const act_types = [
 
 const TaskDetails = () => {
   const { id } = useParams();
-  const { data, isLoading, refetch } = useGetSingleTaskQuery(id);
+  const { data, isLoading, error, refetch } = useGetSingleTaskQuery(id);
   const [selected, setSelected] = useState(0);
   const task = data?.task;
   if(isLoading){
     return (
       <div className="py-10">
         <Loading/>
+      </div>
+    );
+  }
+
+  if (error?.status === 404 || (!error && !task)) {
+    return (
+      <div className='py-10 text-center text-gray-500'>Task not found.</div>
+    );
+  }
+
+  if (!task) {
+    return (
+      <div className='py-10 flex flex-col items-center gap-3'>
+        <p className='text-red-500'>
+          Error loading task.{" "}
+          {error.status === 401 ? error.data?.message : "Please try again."}
+        </p>
+        <Button
+          type='button'
+          label='Retry'
+          onClick={() => refetch()}
+          className='bg-blue-600 text-white rounded'
+        />
       </div>
     );
   }
