@@ -13,6 +13,6 @@ const baseQuery = fetchBaseQuery({
 
 export const apiSlice = createApi({
   baseQuery,
-  tagTypes: ["Task", "Dashboard", "Users", "Notifications"],
+  tagTypes: ["Task", "Dashboard", "Users", "Notifications", "Review"],
   endpoints: (builder) => ({}),
 });

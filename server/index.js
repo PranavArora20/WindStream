@@ -5,6 +5,7 @@ import dotenv from "dotenv";
 import express from "express";
 import morgan from "morgan";
 import { errorHandler, routeNotFound } from "./middlewares/errorMiddlewares.js";
+import { allowedOrigins } from "./middlewares/originMiddleware.js";
 import routes from "./routes/index.js";
 import { dbConnection } from "./utils/index.js";
 
@@ -19,7 +20,7 @@ const app = express();
 
 app.use(
   cors({
-    origin: ["http://localhost:3000", "http://localhost:3001", "https://windstreamm.netlify.app"],
+    origin: allowedOrigins(),
     methods: ["GET", "POST", "DELETE", "PUT"],
     credentials: true,
   })
