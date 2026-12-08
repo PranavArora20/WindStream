@@ -9,12 +9,19 @@ import Loading from "../components/Loader";
 import StarRating from "../components/StarRating";
 import { useGetPublicReviewsQuery } from "../redux/slices/api/reviewApiSlice";
 import { getInitials } from "../utils";
+import { SAMPLE_REVIEWS, SHOW_SAMPLE_REVIEWS } from "../utils/sampleReviews";
 
 const PAGE_SIZE = 12;
 const MAX_SHOWN = 100;
 
-const ReviewCard = ({ review }) => (
+const ReviewCard = ({ review, isSample }) => (
   <li className='bg-white shadow-md rounded p-5 flex flex-col gap-3'>
+    {isSample && (
+      <span className='self-start py-0.5 px-2 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-800'>
+        Sample Review
+      </span>
+    )}
+
     <StarRating value={review.rating} />
 
     <p className='text-gray-700 whitespace-pre-line break-words flex-1'>
@@ -45,6 +52,7 @@ ReviewCard.propTypes = {
     comment: PropTypes.string.isRequired,
     date: PropTypes.string,
   }).isRequired,
+  isSample: PropTypes.bool,
 };
 
 const ReviewSection = () => {
@@ -157,6 +165,20 @@ const Home = () => {
         <h2 className='text-2xl font-semibold text-center mb-6'>User Reviews</h2>
         <ReviewSection />
       </section>
+
+      {SHOW_SAMPLE_REVIEWS && (
+        <section className='max-w-6xl mx-auto px-4 pb-16'>
+          <h2 className='text-2xl font-semibold text-center mb-2'>Sample Reviews</h2>
+          <p className='text-center text-gray-500 mb-6'>
+            Fictional examples, not from real users.
+          </p>
+          <ul className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4'>
+            {SAMPLE_REVIEWS.map((review) => (
+              <ReviewCard key={review.name} review={review} isSample />
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 };
