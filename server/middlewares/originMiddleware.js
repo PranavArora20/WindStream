@@ -1,4 +1,4 @@
-const PRODUCTION_ORIGINS = ["https://windstreamm.netlify.app"];
+const PRODUCTION_ORIGINS = ["https://windstream.sbs", "https://windstreamm.netlify.app"];
 const DEFAULT_DEV_ORIGINS = "http://localhost:3000,http://localhost:3001";
 
 const normalizeOrigin = (value) => {
